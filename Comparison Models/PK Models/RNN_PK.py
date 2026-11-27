@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 from torch.utils.data import Dataset, DataLoader
 
-seed = 4
+#Seeds 0, 1, 2, 3, 4 were used to generate the models
+seed = 0
 torch.manual_seed(seed)
 np.random.seed(seed)
 
