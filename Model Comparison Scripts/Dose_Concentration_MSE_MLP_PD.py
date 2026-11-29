@@ -213,10 +213,10 @@ val_data_loaders = [val_dataloader_1,
                     val_dataloader_10,
                     val_dataloader_11]
 
-dose_times_1 = 4 * np.zeros(8)
+dose_times_1 = 4 * np.zeros(9)
 
 
-for i in range(1, 8):
+for i in range(1, 9):
     dose_times_1[i] = dose_times_1[i - 1] + 24
 
 
