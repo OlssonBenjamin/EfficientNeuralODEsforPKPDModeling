@@ -432,7 +432,7 @@ for epoch in range(epochs):
             train_loss += loss
     num = np.random.uniform()
     if epoch == 2000 or best_loss < 0.75:
-        model = torch.load(f'flow_matching_model_complex_flow_{seed}', weights_only=False)
+        model = torch.load(f'Saved Weights/flow_matching_model_complex_flow_{seed}', weights_only=False)
         optimizer = torch.optim.Adam(model.parameters(), lr=0.0001, weight_decay=1e-3)
     with torch.no_grad():
         total_loss = 0
