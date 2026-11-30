@@ -89,7 +89,7 @@ With the versions in `requirements.txt`, every stored MSE is reproduced to withi
 
 ## License
 
-[AUTHORS: e.g. MIT; see `LICENSE`.]
+MIT; see LICENSE.
 
 ## Citation
 
