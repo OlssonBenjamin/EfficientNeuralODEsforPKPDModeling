@@ -73,7 +73,7 @@ class PKPDPredictor(nn.Module):
         y0 = torch.zeros(batch_size, 1, dtype=torch.float32) + 50
         steering_variables = self.patient_encoding(input[:, :-1])
         time_series = self.rnn(y0, steering_variables, dosing_times, predict_times, input[:, -1].unsqueeze(-1))
-        return torch.abs(time_series)
+        return time_series
     
 def prepare_initial_input(batch_size, sequence_length):
     return torch.zeros(batch_size, sequence_length, 1)  # Start with zeros or any initial value
