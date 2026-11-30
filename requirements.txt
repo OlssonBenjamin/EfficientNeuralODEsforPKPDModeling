@@ -1,0 +1,9 @@
+# Versions with which every stored result in Evaluation Results/ was reproduced (see Reproduction/).
+torch==2.15.0
+torchdiffeq==0.2.5
+numpy==2.5.3
+pandas==3.0.5
+
+# Needed for plotting and for the SHAP analysis (Shap/); versions not pinned.
+matplotlib
+shap
