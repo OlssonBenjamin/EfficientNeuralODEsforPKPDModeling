@@ -48,7 +48,7 @@ plt.plot(x, mse, label='MLP', c=MLP_COLOR)
 plt.fill_between(x, mse - std_mse, mse + std_mse, alpha = 0.5, color=MLP_COLOR)
 
 plt.title('MSE of Concentration Prediction vs Number of Doses (PK)')
-plt.xlabel('Dose Size (mg)')
+plt.xlabel('Number of doses')
 plt.ylabel(r'MSE of Concentration (mg$^2$/L$^2$)')
 plt.legend()
 plt.grid(color='gray', linestyle='--', linewidth=0.5)
