@@ -10,8 +10,7 @@ Release v1.0 of this repository corresponds to the revised manuscript and is arc
 |---|---|
 | `PKPD R and CPP files/` | mrgsolve model files (`.cpp`) and the R scripts that simulate the data |
 | `Training Data/` | Covariates and simulated trajectories (zipped) for the three training arms |
-| `Dose Size Data Zipped/` | Test set 1: 9 doses q24h of 0, 25, …, 250 mg (zipped trajectories) |
-| `Dose Size Data/` | Covariates for test set 1; unzip the trajectories here (see below) |
+| `Dose Size Data/` | Test set 1: 9 doses q24h of 0, 25, …, 250 mg (covariates and zipped trajectories) |
 | `Num Dose Data/` | Test set 2: 0–15 doses of 75 mg q24h (covariates and zipped trajectories) |
 | `Comparison Models/` | Training scripts: `PK Models/`, `PD Models/` (neural ODE, RNN, MLP) and `Flow Matching/` |
 | `Saved Weights/` | Trained weights (PyTorch state dicts) for every model and seed |
@@ -53,7 +52,7 @@ The training and evaluation scripts read uncompressed CSV files:
 
 ```bash
 for f in "Training Data"/*.zip; do unzip -o "$f" -d "Training Data"; done
-for f in "Dose Size Data Zipped"/*.zip; do unzip -o "$f" -d "Dose Size Data"; done
+for f in "Dose Size Data"/*.zip; do unzip -o "$f" -d "Dose Size Data"; done
 for f in "Num Dose Data"/*.zip; do unzip -o "$f" -d "Num Dose Data"; done
 ```
 

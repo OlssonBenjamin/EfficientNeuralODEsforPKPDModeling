@@ -13,7 +13,7 @@ def idx(kind):
     return s
 rng = {}
 for d in sel:
-    with zipfile.ZipFile(f"{REPO}/Dose Size Data Zipped/PK_PD_{d}_24_8_100.csv.zip") as z:
+    with zipfile.ZipFile(f"{REPO}/Dose Size Data/PK_PD_{d}_24_8_100.csv.zip") as z:
         df = pd.read_csv(io.BytesIO(z.read([n for n in z.namelist() if n.endswith('.csv')][0])), usecols=["ID","CP","RESPONSE"])
     for kind, col in [("pk", "CP"), ("pd", "RESPONSE")]:
         s = idx(kind); y = np.array([df[df.ID == p][col].values[s] for p in range(1, 101)])

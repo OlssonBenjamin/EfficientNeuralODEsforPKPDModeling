@@ -40,7 +40,7 @@ def sample_idx(kind):
 
 def load(dose, kind):
     cov = pd.read_csv(f"{REPO}/Dose Size Data/{dose}_24_8_100.csv")
-    with zipfile.ZipFile(f"{REPO}/Dose Size Data Zipped/PK_PD_{dose}_24_8_100.csv.zip") as z:
+    with zipfile.ZipFile(f"{REPO}/Dose Size Data/PK_PD_{dose}_24_8_100.csv.zip") as z:
         name = [n for n in z.namelist() if n.endswith(".csv")][0]
         df = pd.read_csv(io.BytesIO(z.read(name)), usecols=["ID", "time", "CP", "RESPONSE"])
     col = "CP" if kind == "pk" else "RESPONSE"
