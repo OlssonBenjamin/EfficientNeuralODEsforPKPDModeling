@@ -315,9 +315,6 @@ for epoch in range(epochs):
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             optimizer.step()
     training_loss[epoch] = train_loss / (length_training_data * len(full_time_tensor))
-    if np.isnan(training_loss[epoch]) or np.isinf(training_loss[epoch]):
-        prev = training_loss[epoch - 1] if epoch > 0 else 0.0
-        training_loss[epoch] = np.random.uniform(0, 3 * prev)
     with torch.no_grad():
         total_loss = 0
         for val_dataloader in val_data_loaders:
