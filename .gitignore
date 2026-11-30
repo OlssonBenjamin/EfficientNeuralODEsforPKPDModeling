@@ -1,3 +1,7 @@
 .DS_Store
 Non Random Data/
 Random Data/
+.venv/
+Dose Size Data/PK_PD_*.csv
+Num Dose Data/PKPD_*.csv
+Training Data/PK_PD_*_100_W*.csv
