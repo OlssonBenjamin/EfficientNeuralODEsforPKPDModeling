@@ -261,8 +261,8 @@ dose_size_11  = (dose_size_11 - mean) / std
 
 bottleneck = 4
 
-seed = 0
-model = torch.load(f'flow_matching_model_complex_flow_{seed}', weights_only=False)
+seed = 4
+model = torch.load(f'Saved Weights/flow_matching_model_complex_flow_{seed}', weights_only=False)
 
 full_time_tensor, val_patient_data_1 = load_data('Dose Size Data/0_24_8_100.csv', 'Dose Size Data/PK_PD_0_24_8_100.csv', dose_size_1, 0)
 full_time_tensor, val_patient_data_2 = load_data('Dose Size Data/25_24_8_100.csv', 'Dose Size Data/PK_PD_25_24_8_100.csv', dose_size_2, 0)
