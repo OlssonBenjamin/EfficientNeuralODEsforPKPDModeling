@@ -38,5 +38,5 @@ plot(out, CP + RESPONSE~.,)
 
 out_df = as.data.frame(out)
 covariates_df = as.data.frame(idata)
-write.csv(covariates_df, 'Random Data/PK_PD_100_24_5_100_WT.csv')
-write.csv(out_df, 'Random Data/100_24_5_100_WT.csv')
+write.csv(covariates_df, 'Training Data/100_24_5_100_WT.csv')
+write.csv(out_df, 'Training Data/PK_PD_100_24_5_100_WT.csv')
