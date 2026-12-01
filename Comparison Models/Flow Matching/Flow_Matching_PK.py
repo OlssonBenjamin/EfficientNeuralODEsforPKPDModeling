@@ -7,6 +7,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from torch.utils.data import Dataset, DataLoader
 
+seed = 0
+torch.manual_seed(seed)
+np.random.seed(seed)
 
 # Dataset wrapper
 class PatientDataset(Dataset):
@@ -583,5 +586,5 @@ for epoch in range(epochs):
             print(f'Validation Loss: {total_loss.item()}')
             validation_loss[epoch // 250] = total_loss.item()
             if total_loss < best_loss:
-                torch.save(model.state_dict(), 'Saved Weights/flow_matching_model_1')
+                torch.save(model.state_dict(), f'Saved Weights/flow_matching_model_pk_{seed}')
                 best_loss = total_loss
