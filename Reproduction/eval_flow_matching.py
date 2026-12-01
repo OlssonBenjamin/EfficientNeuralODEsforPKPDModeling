@@ -1,4 +1,4 @@
-"""Evaluate the saved flow-matching PK model on the dose-size test set.
+"""Evaluate the five saved flow-matching PK models (seeds 0-4) on the dose-size test set (Table S4).
 
 Re-implements TrainODE / TrainODEFunc from `Comparison Models/Flow Matching/Flow_Matching_PK.py`
 (same module names, so the saved state_dict loads strictly with weights_only=True) and scores it
@@ -77,25 +77,35 @@ class TrainODE(nn.Module):
         return nn.functional.relu(self.node(torch.cat([y0, x, dt, inp[:, -1:]], 1), t)[:, :, 0])
 
 
-model = TrainODE()
-model.load_state_dict(torch.load(f"{REPO}/Saved Weights/flow_matching_model_1", weights_only=True), strict=True)
-model.eval()
-print("parameters:", sum(p.numel() for p in model.parameters()))
+SEEDS = [0, 1, 2, 3, 4]
+models = []
+for seed in SEEDS:
+    m = TrainODE()
+    m.load_state_dict(torch.load(f"{REPO}/Saved Weights/flow_matching_model_pk_{seed}", weights_only=True), strict=True)
+    m.eval(); models.append(m)
+print("parameters per model:", sum(p.numel() for p in models[0].parameters()))
 dose_times = (torch.arange(9, dtype=torch.float32) * 24.0).expand(100, 9)
 prev = json.load(open(PREV))["results"]
 node = np.array(prev["node_pk_dt1.0"]["mse"]); rnn = np.array(prev["rnn_pk"]["mse"])
 node_rm = np.array(prev["node_pk_dt1.0"]["rmse_subject"])
-print(f"{'dose':>5} | {'FM MSE':>8} | {'NODE mean':>9} {'NODE seed range':>17} | {'RNN mean':>8} | FM %range med [5-95] | NODE %range med")
+print("Table S4. PK test MSE, (mg/L)^2, mean (range) over five training runs; per-subject RMSE as % of range, median over subjects averaged over runs")
+print(f"{'dose':>5} | {'FM mean (range)':>22} | {'NODE mean (range)':>22} | {'RNN mean':>8} | {'FM %range':>9} | {'NODE %range':>11}")
 with torch.no_grad():
     for k, d in enumerate(DOSES):
         inp, t, y = load(d)
-        yhat = model.solve(inp, dose_times, t).T.numpy()
-        mse = np.mean((yhat - y) ** 2)
         rng = y.max(1) - y.min(1)
+        mses, pcts = [], []
+        for m in models:
+            yhat = m.solve(inp, dose_times, t).T.numpy()
+            mses.append(np.mean((yhat - y) ** 2))
+            if d > 0:
+                pcts.append(np.median(100 * np.sqrt(np.mean((yhat - y) ** 2, 1)) / rng))
+        mses = np.array(mses)
+        fm = f"{mses.mean():.3f} ({mses.min():.3f}-{mses.max():.3f})"
+        nd = f"{node[:, k].mean():.3f} ({node[:, k].min():.3f}-{node[:, k].max():.3f})"
         if d > 0:
-            fm_pct = 100 * np.sqrt(np.mean((yhat - y) ** 2, 1)) / rng
-            nd_pct = 100 * node_rm[:, k, :] / rng[None, :]
-            pct = f"{np.median(fm_pct):5.1f} [{np.percentile(fm_pct, 5):4.1f}-{np.percentile(fm_pct, 95):5.1f}] | {np.median(nd_pct, 1).mean():5.1f}"
+            nd_pct = np.median(100 * node_rm[:, k, :] / rng[None, :], 1).mean()
+            pct = f"{np.mean(pcts):9.1f} | {nd_pct:11.1f}"
         else:
-            pct = "   n/a"
-        print(f"{d:5d} | {mse:8.3f} | {node[:, k].mean():9.3f} {node[:, k].min():7.3f}-{node[:, k].max():8.3f} | {rnn[:, k].mean():8.3f} | {pct}")
+            pct = f"{'n/a':>9} | {'n/a':>11}"
+        print(f"{d:5d} | {fm:>22} | {nd:>22} | {rnn[:, k].mean():8.3f} | {pct}")
