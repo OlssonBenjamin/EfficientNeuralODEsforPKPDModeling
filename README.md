@@ -1,6 +1,6 @@
 # Efficient Neural ODEs for PK/PD Modeling
 
-Code, data and trained models for *Efficient Neural ODEs for PK/PD Modeling with Robust Extrapolation to Novel Dosing Regimens* (Olsson, Torstensson, Haghir Chehreghani, Sunnåker). [AUTHORS: journal, year, DOI once published.]
+Code, data and trained models for *Efficient Neural ODEs for PK/PD Modeling with Robust Extrapolation to Novel Dosing Regimens* (Olsson, Torstensson, Haghir Chehreghani, Sunnåker).
 
 Release v1.0 of this repository corresponds to the revised manuscript and is archived on Zenodo: [AUTHORS: Zenodo DOI].
 
