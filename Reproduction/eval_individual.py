@@ -5,11 +5,9 @@ saved state_dicts load with weights_only=True), then
   1. checks which Euler step size reproduces the stored MSEs in `Evaluation Results/`,
   2. computes per-subject RMSE and relative RMSE for every model, dose level and seed.
 
-Expected output: every row matches the stored MSEs to ~1e-5, except
-  * node_*_dt0.1: the same neural ODE weights solved at 0.1 h instead of the 1 h (PK) / 2 h (PD)
-    used for training and for the paper; shown to document the step-size dependence;
-  * mlp_pd: until Evaluation Results/mlp_pd_dose_size_*.npy is regenerated with the corrected
-    Dose_Concentration_MSE_MLP_PD.py (9 dose times instead of 8).
+Expected output: every row matches the stored MSEs to ~1e-5, except node_*_dt0.1: the same
+neural ODE weights solved at 0.1 h instead of the 1 h (PK) / 2 h (PD) used for training and for
+the paper, shown to document the step-size dependence.
 
 Usage (from the repository root): python Reproduction/eval_individual.py
 """
