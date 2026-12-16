@@ -6,6 +6,11 @@ library(dmutate)
 
 mod <- mread('PKPD R and CPP files/pkpd_covariates')
 set.seed(1000)
+# This script writes the number-of-doses test set, which is simulated
+# with eta = 0 (Table S1), so the omat() call below stays commented out.
+# Training data are simulated with it active, as in Population_Covariates_WT.R.
+# Please refer to the table to find the seeds for reproducing the training and test 
+# sets that were used to produce the results
 #mod <- mread("PKPD R and CPP files/pkpd_covariates") %>%
 #  omat(list(cmat(0.1, 0.8, 0.3),dmat(0.5)))
 #mod
