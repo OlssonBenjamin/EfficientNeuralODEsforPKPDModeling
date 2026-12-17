@@ -152,7 +152,7 @@ def build(model, kind, step):
     return SimpleNetwork(pd), "mlp_{k}_{s}"
 
 
-SEEDS = {"pk": [0, 1, 2, 3, 4], "pd": [0, 1, 3, 4, 5]}
+SEEDS = {"pk": [0, 1, 2, 3, 4], "pd": [0, 1, 2, 3, 4]}
 STEPS = {"pk": [0.1, 1.0], "pd": [0.1, 2.0]}
 data = {k: {d: load(d, k) for d in DOSES} for k in ["pk", "pd"]}
 results, repro = {}, {}

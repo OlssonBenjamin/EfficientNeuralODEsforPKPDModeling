@@ -21,7 +21,7 @@ def load_n(n, kind):
     inp = torch.tensor(np.hstack([x, np.full((100, 1), (75 - MU) / SD)]), dtype=torch.float32)
     return inp, torch.tensor(t, dtype=torch.float32), np.array(y)
 
-SEEDS = {"pk": [0, 1, 2, 3, 4], "pd": [0, 1, 3, 4, 5]}
+SEEDS = {"pk": [0, 1, 2, 3, 4], "pd": [0, 1, 2, 3, 4]}
 STEP = {"pk": 1.0, "pd": 2.0}
 with torch.no_grad():
     for kind in ["pk", "pd"]:

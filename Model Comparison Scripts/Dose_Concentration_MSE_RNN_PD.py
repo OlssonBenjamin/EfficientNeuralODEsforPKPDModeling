@@ -177,7 +177,7 @@ dose_size_10  = (dose_size_10 - mean) / std
 dose_size_11  = (dose_size_11 - mean) / std
 
 
-seeds = [0, 1, 3, 4, 5]
+seeds = [0, 1, 2, 3, 4]
 bottleneck = 16
 
 full_time_tensor, val_mask, val_patient_data_1 = load_data('Dose Size Data/0_24_8_100.csv', 'Dose Size Data/PK_PD_0_24_8_100.csv', dose_size_1, 0)

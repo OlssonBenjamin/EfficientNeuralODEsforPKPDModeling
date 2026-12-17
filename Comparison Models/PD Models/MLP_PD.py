@@ -9,7 +9,7 @@ import pandas as pd
 from torch.utils.data import Dataset, DataLoader
 import random
 
-#Seeds used to generate models were 0, 1, 3, 4, 5
+#Seeds used to generate models were 0, 1, 2, 3, 4
 seed = 5
 torch.manual_seed(seed)
 np.random.seed(seed)

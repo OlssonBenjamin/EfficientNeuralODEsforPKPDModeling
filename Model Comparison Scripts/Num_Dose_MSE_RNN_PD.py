@@ -247,7 +247,7 @@ no_dose_times = torch.tensor(no_dose_times, dtype=torch.float32)
 bottleneck = 16
 cost_func = torch.nn.MSELoss()
 
-seeds = [0, 1, 3, 4, 5]
+seeds = [0, 1, 2, 3, 4]
 for seed in seeds:
     mse_list = []
     rnn = PKPDPredictor(3, bottleneck)

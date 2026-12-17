@@ -139,7 +139,7 @@ std = np.std(dose_sizes)
 
 dose_size_1  = (dose_size_1 - mean) / std
 
-seeds = [0, 1, 3, 4, 5]
+seeds = [0, 1, 2, 3, 4]
 bottleneck = 16
 
 dose_times = np.zeros(15)
